@@ -67,7 +67,7 @@ namespace GEOGen {
      *  GEO::RestrictedVoronoiDiagram. It is not meant to be 
      *  used directly by client code.
      */
-    class Polygon {
+    class GEOGRAM_API Polygon {
     public:
 
         /**
