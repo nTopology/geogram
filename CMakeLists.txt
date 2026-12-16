@@ -36,6 +36,13 @@ option(GEOGRAM_WITH_TRIANGLE        "Triangle mesher (Jonathan Shewchuk's triang
 option(GEOGRAM_WITH_EXPLORAGRAM     "Experimental code (hexahedral meshing vpipeline and optimal transport)" OFF)
 option(GEOGRAM_WITH_LUA             "Built-in LUA interpreter"                                               OFF)
 option(GEOGRAM_LIB_ONLY             "Libraries only (no example programs/no viewer)"                          ON)
+# nTop: PoissonRecon is only used by the vorpalite example program, so build it only with the example programs.
+if(GEOGRAM_LIB_ONLY)
+    set(GEOGRAM_WITH_POISSON_DEFAULT OFF)
+else()
+    set(GEOGRAM_WITH_POISSON_DEFAULT ON)
+endif()
+option(GEOGRAM_WITH_POISSON         "Poisson surface reconstruction (Kazhdan's PoissonRecon)"                ${GEOGRAM_WITH_POISSON_DEFAULT})
 option(GEOGRAM_WITH_FPG             "Predicate generator (Sylvain Pion's FPG)"                               OFF)
 option(GEOGRAM_USE_SYSTEM_GLFW3     "Use the version of GLFW3 installed in the system if found"              OFF)
 

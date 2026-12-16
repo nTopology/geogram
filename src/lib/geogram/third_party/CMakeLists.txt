@@ -48,6 +48,11 @@ if(GEOGRAM_WITH_TRIANGLE)
     aux_source_directories(SOURCES "Source Files\\triangle" triangle)
 endif()
 
+# nTop: GEOGRAM_WITH_POISSON=OFF drops PoissonRecon (its template code does not compile with GCC 14+).
+if(DEFINED GEOGRAM_WITH_POISSON AND NOT GEOGRAM_WITH_POISSON)
+    list(FILTER SOURCES EXCLUDE REGEX "^PoissonRecon/")
+endif()
+
 add_library(geogram_third_party OBJECT ${SOURCES})
 
 ntop_import(tbb)
