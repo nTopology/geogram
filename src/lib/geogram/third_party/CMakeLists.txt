@@ -48,6 +48,21 @@ if(GEOGRAM_WITH_TRIANGLE)
     aux_source_directories(SOURCES "Source Files\\triangle" triangle)
 endif()
 
+# nTop: with GEOGRAM_USE_EXTERNAL_ZLIB (set by turbo), zlib comes only from the zlibstatic target linked below,
+# not from a second, unconfigured copy of its sources (gz*.c then miss HAVE_UNISTD_H, which GCC 14+ needs).
+if(GEOGRAM_USE_EXTERNAL_ZLIB AND ZLIB_INCLUDE_DIR)
+    file(GLOB _geogram_zlib_sources RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+        "${ZLIB_INCLUDE_DIR}/*.[ch]" "${ZLIB_INCLUDE_DIR}/*.[ch]pp")
+    if(_geogram_zlib_sources)
+        list(REMOVE_ITEM SOURCES ${_geogram_zlib_sources})
+    endif()
+endif()
+
+# nTop: GEOGRAM_WITH_POISSON=OFF drops PoissonRecon (its template code does not compile with GCC 14+).
+if(DEFINED GEOGRAM_WITH_POISSON AND NOT GEOGRAM_WITH_POISSON)
+    list(FILTER SOURCES EXCLUDE REGEX "^PoissonRecon/")
+endif()
+
 add_library(geogram_third_party OBJECT ${SOURCES})
 
 ntop_import(tbb)

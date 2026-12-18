@@ -69,6 +69,11 @@ endif()
 include(${GEOGRAM_SOURCE_DIR}/cmake/utilities.cmake)
 include(${GEOGRAM_SOURCE_DIR}/cmake/platforms/${VORPALINE_PLATFORM}/config.cmake)
 
+# nTop: the platform files above force -std=c++11. With GCC 11+ (default C++17) CMake adds no -std flag of its own,
+# so -std=c++11 would win and break sources that need C++14. Take the standard from CMAKE_CXX_STANDARD or the
+# compiler default instead.
+string(REPLACE "-std=c++11" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
